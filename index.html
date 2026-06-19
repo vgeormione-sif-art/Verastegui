@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verastegui</title>
+<style>
+* {margin: 0; padding: 0; box-sizing: border-box;}
+body {font-family: 'Segoe UI', sans-serif; min-height: 100vh; padding: 60px 20px; position: relative;}
+.fondo-animado {position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); background-size: 400% 400%; animation: degradado 15s ease infinite; z-index: -1;}
+@keyframes degradado {0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;}}
+h1 {text-align: center; font-size: 2.8rem; color: white; margin-bottom: 50px; text-shadow: 0 0 20px rgba(17, 202, 160, 0.6); animation: flotar 3s ease-in-out infinite;}
+@keyframes flotar {0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);}}
+.contenedor {display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1200px; margin: 0 auto;}
+.tarjeta {position: relative; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); border: 2px solid rgba(255, 255, 255, 0.15); border-radius: 15px; overflow: hidden; text-decoration: none; color: white; display: block; transition: all 0.4s ease;}
+.brillo {position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent, rgba(17, 202, 160, 0.25), transparent); transform: rotate(45deg); opacity: 0; z-index: 3;}
+.tarjeta:hover .brillo {opacity: 1; animation: deslizarBrillo 1.2s infinite;}
+@keyframes deslizarBrillo {0% {transform: rotate(45deg) translateX(-100%);} 100% {transform: rotate(45deg) translateX(100%);}}
+.tarjeta img {width: 100%; height: 180px; object-fit: cover; transition: transform 0.5s ease;}
+.tarjeta .contenido {padding: 20px; position: relative; z-index: 2;}
+.tarjeta h2 {font-size: 1.4rem; margin-bottom: 8px;}
+.tarjeta p {color: rgba(255, 255, 255, 0.85); font-size: 0.9rem;}
+.tarjeta:hover {border-color: #11caa0; box-shadow: 0 0 30px rgba(17, 202, 160, 0.7), 0 20px 40px rgba(0, 0, 0, 0.5); transform: translateY(-10px) scale(1.03);}
+.tarjeta:hover img {transform: scale(1.15);}
+@media (max-width: 768px) {.contenedor {grid-template-columns: 1fr;} h1 {font-size: 2rem;}}
+</style>
+</head>
+<body>
+<div class="fondo-animado"></div>
+<h1>Personalizando la Rejilla Dinámica</h1>
+<div class="contenedor">
+<a href="https://es.wikipedia.org/wiki/Desarrollo_web" target="_blank" class="tarjeta"><div class="brillo"></div><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&h=200&fit=crop"><div class="contenido"><h2>Programación Web</h2><p>HTML, CSS y JavaScript desde cero</p></div></a>
+<a href="https://es.wikipedia.org/wiki/Base_de_datos" target="_blank" class="tarjeta"><div class="brillo"></div><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=200&fit=crop"><div class="contenido"><h2>Base de Datos</h2><p>SQL y modelado de datos</p></div></a>
+<a href="https://es.wikipedia.org/wiki/Python" target="_blank" class="tarjeta"><div class="brillo"></div><img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=200&fit=crop"><div class="contenido"><h2>Python</h2><p>Machine Learning y automatización</p></div></a>
+<a href="https://es.wikipedia.org/wiki/Git" target="_blank" class="tarjeta"><div class="brillo"></div><img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=400&h=200&fit=crop"><div class="contenido"><h2>Git y GitHub</h2><p>Control de versiones colaborativo</p></div></a>
+<a href="https://es.wikipedia.org/wiki/Seguridad_inform%C3%A1tica" target="_blank" class="tarjeta"><div class="brillo"></div><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=200&fit=crop"><div class="contenido"><h2>Ciberseguridad</h2><p>Protege sistemas digitales</p></div></a>
+<a href="https://es.wikipedia.org/wiki/Computaci%C3%B3n_en_la_nube" target="_blank" class="tarjeta"><div class="brillo"></div><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=200&fit=crop"><div class="contenido"><h2>Cloud Computing</h2><p>Servicios en la nube global</p></div></a>
+</div>
+</body>
+</html>
